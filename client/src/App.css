@@ -1,0 +1,209 @@
+/* ── Variables ──────────────────────────────────────────────────────────── */
+:root {
+  --bg:         #f0f4f9;
+  --bg2:        #e2e8f0;
+  --surface:    #ffffff;
+  --surface2:   #f8fafc;
+  --border:     #e2e8f0;
+  --text:       #0f172a;
+  --text2:      #475569;
+  --text3:      #94a3b8;
+  --shadow:     0 1px 2px #0000000a, 0 4px 20px #0000000d;
+  --shadow-lg:  0 8px 32px #00000018;
+  --radius:     14px;
+  --tr:         0.32s cubic-bezier(.4,0,.2,1);
+}
+
+[data-theme='dark'] {
+  --bg:        #080e1a;
+  --bg2:       #101827;
+  --surface:   #111c2e;
+  --surface2:  #172236;
+  --border:    #ffffff0f;
+  --text:      #f0f4f9;
+  --text2:     #8898aa;
+  --text3:     #3d5166;
+  --shadow:    0 1px 3px #00000050, 0 4px 24px #00000040;
+  --shadow-lg: 0 8px 40px #00000060;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--tr), color var(--tr);
+}
+
+#root { width: 100%; min-height: 100vh; }
+
+.app-root { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ── Topbar ─────────────────────────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background var(--tr), border-color var(--tr);
+}
+
+.topbar-brand { display: flex; align-items: center; gap: 10px; }
+
+.brand-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  box-shadow: 0 0 10px #3b82f660;
+}
+
+.brand-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  transition: color var(--tr);
+}
+
+/* ── Toggle ─────────────────────────────────────────────────────────────── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 14px 5px 7px;
+  cursor: pointer;
+  transition: background var(--tr), border-color var(--tr), box-shadow 0.2s;
+}
+.theme-toggle:hover { box-shadow: 0 0 0 3px #3b82f625; }
+
+.toggle-track {
+  width: 34px; height: 19px;
+  background: var(--bg2);
+  border-radius: 999px;
+  position: relative;
+  flex-shrink: 0;
+  transition: background var(--tr);
+}
+.theme-toggle.dark .toggle-track { background: #3b82f6; }
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 15px; height: 15px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 4px #0002;
+  transition: transform 0.32s cubic-bezier(.4,0,.2,1);
+}
+.theme-toggle.dark .toggle-thumb { transform: translateX(15px); }
+.toggle-icon { font-size: 9px; line-height: 1; }
+
+.toggle-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text2);
+  transition: color var(--tr);
+}
+
+/* ── Main layout ────────────────────────────────────────────────────────── */
+main {
+  flex: 1;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 26px 32px 36px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Top row: charts side by side ───────────────────────────────────────── */
+.top-row {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 22px;
+}
+
+/* ── Bottom row: quotes full width ──────────────────────────────────────── */
+.bottom-row { width: 100%; }
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px 18px;
+  box-shadow: var(--shadow);
+  transition: background var(--tr), border-color var(--tr), box-shadow var(--tr);
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+
+/* ── Card header ────────────────────────────────────────────────────────── */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.15px;
+  color: var(--text);
+  transition: color var(--tr);
+}
+
+/* ── Badges ─────────────────────────────────────────────────────────────── */
+.badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+}
+.badge-blue   { background: #3b82f612; color: #3b82f6; }
+.badge-orange { background: #f9731612; color: #f97316; }
+.badge-green  { background: #22c55e12; color: #22c55e; }
+
+/* ── Pipeline legend ────────────────────────────────────────────────────── */
+.pipe-legend {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.pipe-leg-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text2);
+  transition: color var(--tr);
+}
+.pipe-leg-dot { width: 7px; height: 7px; border-radius: 2px; }
+
+/* ── Quotes pie ─────────────────────────────────────────────────────────── */
+.pie-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
